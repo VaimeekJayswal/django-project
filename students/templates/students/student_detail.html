@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .detail { margin-bottom: 10px; }
+        .label { font-weight: bold; }
+        .btn { padding: 5px 10px; text-decoration: none; border-radius: 3px; margin-right: 10px; }
+        .btn-primary { background-color: #007bff; color: white; }
+        .btn-secondary { background-color: #6c757d; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Student Details</h1>
+
+    <div class="detail">
+        <span class="label">Name:</span> {{ student.first_name }} {{ student.last_name }}
+    </div>
+    <div class="detail">
+        <span class="label">Email:</span> {{ student.email }}
+    </div>
+    <div class="detail">
+        <span class="label">Phone:</span> {{ student.phone }}
+    </div>
+    <div class="detail">
+        <span class="label">Date of Birth:</span> {{ student.date_of_birth }}
+    </div>
+    <div class="detail">
+        <span class="label">Enrollment Date:</span> {{ student.enrollment_date }}
+    </div>
+    <div class="detail">
+        <span class="label">Course:</span> {{ student.course }}
+    </div>
+    <div class="detail">
+        <span class="label">Grade:</span> {{ student.grade|default:"Not assigned" }}
+    </div>
+
+    <br>
+    <a href="{% url 'student_list' %}" class="btn btn-secondary">Back to List</a>
+    <a href="{% url 'student_update' student.pk %}" class="btn btn-primary">Edit Student</a>
+</body>
+</html>
